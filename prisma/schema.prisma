@@ -1,0 +1,63 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl= env("DIRECT_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model contactinfo {
+  id      BigInt @id @default(autoincrement())
+  name    String
+  email   String
+  phone   String
+  message String
+
+  @@map("contactinfo")
+}
+
+model services {
+  id          BigInt    @id(map: "service_pkey") @default(autoincrement())
+  title       String?
+  description String?
+  icon        String?
+  features    String?
+  created_at  DateTime? @default(now()) @db.Timestamp(6)
+  updated_at  DateTime? @default(now()) @db.Timestamp(6)
+  typeof      typesof?
+
+  @@map("services")
+}
+
+enum typesof {
+  service
+  home
+  ourstory
+  ourvalue
+}
+
+
+model crm {
+  id          BigInt    @id(map: "crm_pkey") @default(autoincrement())
+  created_at  DateTime  @default(now()) @db.Timestamptz(6)
+  title       String?
+  description String?
+  typeof      typesof?
+  
+
+  @@map("crm")
+}
+
+model users {
+  id        BigInt    @id @default(autoincrement())
+  email     String    @unique
+  password  String
+  name      String?
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  updated_at DateTime  @default(now()) @db.Timestamptz(6)
+
+  @@map("users")
+}
+
